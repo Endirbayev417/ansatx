@@ -504,6 +504,9 @@ render=function(){if(!S.in&&auth=='apply'){document.documentElement.dataset.th=S
   baseRender()};
 document.head.insertAdjacentHTML('beforeend','<style>@media(min-width:701px){nav{flex-wrap:wrap;justify-content:center;width:100%;flex-direction:row}}</style>');
 document.head.insertAdjacentHTML('beforeend',`<style id="duo">
+html{-webkit-tap-highlight-color:transparent}
+button,nav,header,summary,label,.card b,.hd,.pill{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,select,summary,label{touch-action:manipulation}
 :root{--bg:#131f24;--b2:#131f24;--c:#1a2a31;--t:#f1f7fb;--s:#93a7b1;--ln:#37464f;--bl:#49c0f8;--blbg:#1d3947;--y:#2d2a17;--yl:#9a7d14;--g:#1b2f1a;--gl:#47801f}
 :root[data-th=light]{--bg:#fff;--b2:#fff;--c:#fff;--t:#3c3c3c;--s:#777;--ln:#e5e5e5;--bl:#1480b8;--blbg:#ddf4ff;--y:#fff7d6;--yl:#ffd43b;--g:#e9f9dc;--gl:#9be15d}
 html body{background:var(--bg)}
@@ -512,7 +515,8 @@ html body{background:var(--bg)}
 :root[data-th=light] #app header b{color:#4a8f00}
 #app button,#app select,#app input,#app textarea{background:var(--c);color:var(--t);border:2px solid var(--ln);border-radius:14px}
 #app button{border-bottom-width:4px;font-weight:800;color:var(--bl);box-shadow:none;transition:transform .08s,filter .15s}
-#app button:hover{filter:brightness(1.07)}
+@media(hover:hover){#app button:hover{filter:brightness(1.07)}}
+@media(hover:none){#app button:not(.p):not(.on):hover{border-color:var(--ln)}#app nav button:not(.on):hover{border-color:transparent}}
 #app button:active{transform:translateY(2px)}
 #app button:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
 #app button.p{background:#58cc02;color:#10300a;border:0;border-bottom:5px solid #46a302;padding:12px 22px}
