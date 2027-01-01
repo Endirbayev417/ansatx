@@ -1,0 +1,17 @@
+import assert from 'node:assert';
+import {Client} from '@modelcontextprotocol/sdk/client/index.js';
+import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+process.env.PORT='3111';
+const {server}=await import('./server.js');
+const c=new Client({name:'test',version:'1'});
+await c.connect(new StreamableHTTPClientTransport(new URL('http://localhost:3111/mcp')));
+const call=async(name,args={})=>{const r=await c.callTool({name,arguments:args});assert(!r.isError,r.content[0].text);return JSON.parse(r.content[0].text)};
+assert.equal((await c.listTools()).tools.length,8);
+const [f]=await call('search_curriculum',{query:'Present Perfect'});
+assert.equal((await call('get_lesson',{id:f.id})).questions,undefined);
+const [q]=await call('generate_exercise',{lesson_id:f.id,count:1});
+const r=await call('check_answer',{question_id:q.question_id,answer:'x'});
+assert.equal((await call('check_answer',{question_id:q.question_id,answer:r.right_answer})).correct,true);
+assert((await call('search_vocabulary',{query:'afraid'})).length);
+await call('recommend_next_lesson',{completed_ids:[1]});await call('get_learning_path',{from:'A1',to:'A2'});await call('get_certificate_requirements');
+console.log('ALL TESTS PASSED');await c.close();server.close();process.exit(0);
