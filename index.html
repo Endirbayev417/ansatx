@@ -507,7 +507,10 @@ render=function(){if(!S.in&&auth=='apply'){document.documentElement.dataset.th=S
   baseRender()};
 document.head.insertAdjacentHTML('beforeend','<style>@media(min-width:701px){nav{flex-wrap:wrap;justify-content:center;width:100%;flex-direction:row}}</style>');
 document.head.insertAdjacentHTML('beforeend',`<style id="duo">
-html{-webkit-tap-highlight-color:transparent}
+*{-webkit-tap-highlight-color:transparent}
+@media(hover:none),(pointer:coarse){body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+body :focus:not(input):not(textarea):not(select){outline:none}}
 button,nav,header,summary,label,.card b,.hd,.pill{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,select,summary,label{touch-action:manipulation}
 :root{--bg:#131f24;--b2:#131f24;--c:#1a2a31;--t:#f1f7fb;--s:#93a7b1;--ln:#37464f;--bl:#49c0f8;--blbg:#1d3947;--y:#2d2a17;--yl:#9a7d14;--g:#1b2f1a;--gl:#47801f}
