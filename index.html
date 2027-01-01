@@ -196,7 +196,10 @@ const TR={"dark":["qorong‘i","қараңғы","тёмная","караңгы"]
 "Akkaunt hám oqıw nátiyjeleri internettegi bazada saqlanadı.":["Akkaunt va o‘qish natijalari onlayn bazada saqlanadi.","Аккаунт пен оқу нәтижелері онлайн базада сақталады.","Аккаунт и результаты обучения сохраняются в онлайн-базе.","Аккаунт жана окуу жыйынтыктары онлайн базада сакталат."]
 };
 const KO={"dark": "qarańǵı", "light": "jaqtı", "system": "sistema", "on": "qosıq", "off": "óshik"};function tx(){if(!S.ui||S.ui=='kk'){document.querySelectorAll('#app option').forEach(o=>{const t=KO[o.textContent];if(t)o.textContent=t})}const i=['uz','kz','ru','ky'].indexOf(S.ui);if(i<0)return;document.querySelectorAll('#app [placeholder]').forEach(e=>{const t=TR[e.placeholder];if(t)e.placeholder=t[i]});const w=document.createTreeWalker($('#app'),4);let n;while(n=w.nextNode()){const k=n.nodeValue.trim();if(TR[k])n.nodeValue=n.nodeValue.replace(k,TR[k][i]);else{const q=PT.find(q=>q[0].test(k));if(q)n.nodeValue=n.nodeValue.replace(k,k.replace(q[0],q[1][i]))}}}
-const mo=new MutationObserver(()=>{mo.disconnect();tx();$('nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'});watch()}),watch=()=>mo.observe($('#app'),{childList:true,subtree:true});watch();
+let navX=0;document.addEventListener('scroll',e=>{if(e.target.tagName=='NAV')navX=e.target.scrollLeft},true);
+function keepNav(){const n=$('nav');if(!n||n.scrollWidth<=n.clientWidth||n.dataset.k)return;n.dataset.k=1;n.scrollLeft=navX;const b=n.querySelector('.on');if(!b)return;
+const r=b.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollTo({left:n.scrollLeft+r.left-q.left-(q.width-r.width)/2,behavior:S.an?'smooth':'auto'})}
+const mo=new MutationObserver(()=>{mo.disconnect();tx();keepNav();watch()}),watch=()=>mo.observe($('#app'),{childList:true,subtree:true});watch();
 let G=null;
 function gNew(n){const w=L[les].x[n][0].split(' ');let m=mix(w.map((t,i)=>i));if(m.join()==w.map((t,i)=>i).join())m.reverse();G={les,n,w,m,p:[],r:''};render()}
 function gAdd(i){if(G.r.startsWith('✅')||G.p.includes(i))return;G.p.push(i);G.r='';if(G.p.length==G.w.length){const ok=G.p.map(j=>G.w[j]).join(' ')==G.w.join(' ');G.r=ok?'✅ Dúrıs! Jaraysań!':'❌ Jáne bir ret urınıp kór.';if(ok){say(G.w.join(' '));if(G.n==2){xp(5);bump('g')}}}render()}
