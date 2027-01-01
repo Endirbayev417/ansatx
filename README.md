@@ -1,2 +1,0 @@
-# ansatx
-AI
